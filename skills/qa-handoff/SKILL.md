@@ -40,7 +40,8 @@ this skill's directory; the scripts need only Python 3.
 2. `acli jira workitem view <KEY> --fields summary,issuetype,status,description,comment --json > ticket.json`.
 3. Stop in either case:
    - The issue type is Bug, and the user did not say `not a feature`. Say that this skill
-     writes feature test plans, and a bug needs reproduction steps and the fix instead.
+     writes the handoff for a feature ticket, and a bug needs reproduction steps and the
+     fix instead.
    - A comment by the user's email starts with "Changes are available on dev". Say that a
      handoff exists, give its date, and ask what to do. Never edit or replace it.
 

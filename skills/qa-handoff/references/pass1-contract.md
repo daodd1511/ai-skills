@@ -7,7 +7,7 @@ QA never sees its output.
 
 ## Delegate
 
-1. Build the packet with `scripts/packet.py` (see `SKILL.md` step 3). Do not add text to it
+1. Build the packet with `scripts/packet.py` (see `SKILL.md` step 4). Do not add text to it
    by hand, and never add PR text, diff text, file paths, or your own notes.
 2. Start one fresh task or agent with the host's native mechanism. Pass no conversation
    history. Explicit invocation of `qa-handoff` authorizes this one delegation.
