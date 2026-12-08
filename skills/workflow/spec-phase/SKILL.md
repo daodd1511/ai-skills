@@ -139,7 +139,9 @@ phase, under these rules only:
    record the reason when upgrading. Never downgrade `required`. Still `not required` → don't
    invoke the skill or build a review packet.
 3. Review required → invoke `fresh-review` now with the phase goal, complete base/head change
-   set, constraints and interfaces, and step 1's exact gate evidence. This invocation
+   set, constraints and interfaces, step 1's exact gate evidence, and the governing inputs:
+   PLAN.md, EXECUTION.md, the rulebook, the project context file, and the skills that
+   directed the work. This invocation
    authorizes the skill's single read-only fresh-context delegation — not edits, remote
    actions, or provider selection by the reviewer. Then:
    - No P0-P2 findings: continue.
@@ -153,7 +155,11 @@ phase, under these rules only:
    message but never `git add`ed has happened before.
 5. Update the STATUS block and checkboxes to reflect reality.
 6. Report: phase gate passed (plus spec gate on the final phase), fresh-review result if one
-   ran, N commits. Then **one** ask — stacked: "push + update the stack on GitHub?";
+   ran, N commits. Add **factory candidates** when there are any: each review finding whose
+   `Cause:` is not `one-off`, and each behavior that needed two correction attempts. Give one
+   line each, with its cause, and say that `/learn` turns them into rules or checks. Don't
+   run `learn` yourself: it competes with the push ask, and the user decides when. Then
+   **one** ask — stacked: "push + update the stack on GitHub?";
    sequential: "push + open PR?" against the integration branch. Say in the ask that `submit`
    covers every active branch in the stack (earlier phases are no-ops); never compute a PR
    base yourself under the stacked model. On a yes, stacked, in this order:
@@ -236,6 +242,7 @@ follows from it. The excuse is the tell.
 | "The written command won't run, close equivalent" | Fix it in EXECUTION.md and tell the user first, or the gate that passed isn't the gate agreed. |
 | "The plan said review unnecessary" | That was the initial decision. Re-evaluate the actual diff against the triggers. |
 | "One more review loop is safer" | One re-review is the cap. Remaining findings go to the user. |
+| "The finding is fixed, nothing left to report" | The fix covers this PR only. A cause that isn't `one-off` repeats in the next phase; list it as a factory candidate. |
 | "This checked item was wrong, fix it in place" | Checked items are immutable — the record must survive being wrong. Corrections are new `(amended)` items. |
 | "Re-verify earlier items to be safe" | The checklist is the record. Re-opening checked work re-learns what's already written. |
 
