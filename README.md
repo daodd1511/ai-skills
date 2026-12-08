@@ -24,6 +24,9 @@ skills/     - authored skills, shared across agents: symlinked into both
               files as ../<file>, which resolves through the symlink
               back into this folder. Start at SETUP.md when adopting
               the workflow in a repo.
+  design/   - the design skills, same layout as workflow/: shared
+              MODES.md, STANDARDS.md, DESIGN-TEMPLATE.md and
+              scripts/design-lint.mjs, reached as ../<file>
 claude/
   agents/   - subagent definitions, symlinked into ~/.claude/agents/<name>.md
   plugins/  - authored plugins (own .claude-plugin manifest), symlinked
@@ -68,6 +71,26 @@ pipeline. Setup and the context-file section each project must add
 | spec-phase | Drive phased execution of a spec (start/resume phases) |
 | spec-archive | Fold a finished spec's delta into the capability baseline |
 
+`skills/design/` — the design skills. Each project keeps its surfaces, modes,
+tokens and rules in a root `DESIGN.md`; every skill reads it first and judges
+work by the surface's mode (Operate, Read, Persuade, Experience). Setup and the
+context-file section are in `skills/design/SETUP.md`; sources and licenses are in
+`skills/design/NOTICE.md`.
+
+| Skill | Notes |
+|---|---|
+| design-init | Write or refresh `DESIGN.md` from the code plus a few confirmed answers |
+| design-build | Build or refine UI in the surface's mode, then check it with design-lint |
+| design-prototype | 3–4 divergent variants behind a fixed picker; promote one and record the decision |
+| design-review | Critique, audit and motion review ranked P0–P3; read-only until `fix` |
+| break-ui | Worst-case data behind a dev-only toggle; report what broke |
+| fix-layout-shift | Record shifts on Slow 4G at two widths, fix causes, prove with video. `scripts/shifts.cjs` needs `playwright-core`, Chrome, and system `ffmpeg` for `compare` |
+| learn-taste | Turn session corrections into `DESIGN.md` rules with their why (`/learn-taste` only) |
+
+`skills/design/scripts/design-lint.mjs` — zero-dependency static checks (Node 18+)
+for motion, accessibility, visual and copy tells. Exits 2 on errors, so it can
+gate CI.
+
 `claude/agents/code-locator.md` — read-only subagent for locating code
 (file:line lookups) without proposing fixes.
 
@@ -78,7 +101,9 @@ the OpenAI Codex CLI (`codex exec`). Self-authored, packaged as a plugin
 ## Deliberately excluded
 
 - **caveman**, **frontend-design** — these came from marketplaces/official
-  Anthropic skill packages, not authored here.
+  Anthropic skill packages, not authored here. The local `frontend-design`
+  copy is narrowed to Persuade surfaces and defers to `DESIGN.md` and the
+  design skills; re-apply that edit after reinstalling it.
 - **gh-stack** — GitHub maintains it in `github/gh-stack`, versioned with the
   CLI it documents. The spec workflow defers to it for `gh stack` command
   mechanics and falls back to `--help` when it is missing. Installed with

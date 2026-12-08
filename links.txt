@@ -18,6 +18,13 @@ skills/visualize -> ~/.claude/skills/visualize
 skills/bro -> ~/.claude/skills/bro
 skills/eli5 -> ~/.claude/skills/eli5
 skills/qa-handoff -> ~/.claude/skills/qa-handoff
+skills/design/design-init -> ~/.claude/skills/design-init
+skills/design/design-build -> ~/.claude/skills/design-build
+skills/design/design-prototype -> ~/.claude/skills/design-prototype
+skills/design/design-review -> ~/.claude/skills/design-review
+skills/design/break-ui -> ~/.claude/skills/break-ui
+skills/design/fix-layout-shift -> ~/.claude/skills/fix-layout-shift
+skills/design/learn-taste -> ~/.claude/skills/learn-taste
 skills/grill-me -> ~/.agents/skills/grill-me
 skills/handoff -> ~/.agents/skills/handoff
 skills/teach -> ~/.agents/skills/teach
@@ -36,6 +43,13 @@ skills/visualize -> ~/.agents/skills/visualize
 skills/bro -> ~/.agents/skills/bro
 skills/eli5 -> ~/.agents/skills/eli5
 skills/qa-handoff -> ~/.agents/skills/qa-handoff
+skills/design/design-init -> ~/.agents/skills/design-init
+skills/design/design-build -> ~/.agents/skills/design-build
+skills/design/design-prototype -> ~/.agents/skills/design-prototype
+skills/design/design-review -> ~/.agents/skills/design-review
+skills/design/break-ui -> ~/.agents/skills/break-ui
+skills/design/fix-layout-shift -> ~/.agents/skills/fix-layout-shift
+skills/design/learn-taste -> ~/.agents/skills/learn-taste
 claude/agents/code-locator.md -> ~/.claude/agents/code-locator.md
 claude/plugins/codex -> ~/.claude/skills/codex
 claude/CLAUDE.md -> ~/.claude/CLAUDE.md
