@@ -19,7 +19,7 @@ That is the whole format. A learning record can be a single paragraph. The value
 Only include these when they add genuine value. Most records won't need them.
 
 - **Status** frontmatter (`active | superseded by LR-NNNN`) — useful when an earlier understanding turns out to be wrong and is replaced.
-- **Evidence** — how the user demonstrated the understanding (a question answered, an exercise completed, prior experience cited). Useful when the claim might be revisited.
+- **Evidence** — how the user demonstrated the understanding (a question answered, an exercise completed, prior experience cited). Required when the record justifies a level in [[SKILL-MAP.md]]: name the subskill, the level, and the checks (dates, and whether recall was unprompted).
 - **Implications** — what this unlocks or rules out for future sessions. Worth recording when non-obvious.
 
 ## Numbering
