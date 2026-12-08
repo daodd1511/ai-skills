@@ -8,6 +8,33 @@ changed, what the ticket delivers, what is easy to miss, and what is not there y
 job. The comment states facts about the product. It never gives test steps, test cases,
 checkboxes, or a priority order for testing.
 
+## Length and relevance
+
+Always focus on what matters to QA. Scale length to the visible feature, not diff size,
+PR count, or the amount of analysis collected.
+
+- **Simple screen:** use a short scope/setup paragraph, one bullet per row or action,
+  and known limitations when needed. A screen with four rows normally needs four feature
+  bullets, not a separate section for every state or dialog.
+- **Several workflows or pages:** group by page or workflow. Add detail only where roles,
+  dependencies, state changes, or limits change what the user can do or see.
+- **Large feature:** use separate setup, delivery, details, and limitation sections when
+  each helps the reader understand the scope.
+
+These are shapes, not word quotas. Start with the shortest complete comment. Add a fact
+only when omitting it would mislead QA about scope, access, an outcome, required data,
+a material dependency, or a known limitation. Keep consequential surprises, such as an
+immediate destructive action or a cooldown that blocks another request. Omit routine
+success notifications, standard loading behavior, and dialog mechanics unless unusual
+behavior changes the outcome. Do not repeat the ticket or turn the gap report into the
+comment. Preserve all gaps the user assigned to known limitations.
+
+Merge brief setup and role facts into the scope paragraph. Describe setup by roles and
+data states when specific accounts are unnecessary. Put a material exception beside its
+action; add an "Easy to miss" section only when separate details justify it. State a
+shared dependency once when its scope is clear. Include shared code effects only when
+material to QA's understanding of the release.
+
 ## Sections
 
 The sections below are a reference, not a fixed template. Include a section only when it
@@ -92,9 +119,33 @@ Changes are available on dev as of `<merge SHA>` (merged <YYYY-MM-DD>)
 - <Limitation> (<owning ticket>)
 ```
 
-## Good example
+## Short example
 
-This example uses an invented store-scheduling app.
+This simple screen needs no separate setup or "Easy to miss" sections.
+
+```markdown
+Changes are available on dev as of `4f2c9e1` (merged 2026-03-12)
+
+## Staff settings
+
+Managers manage staff in their own store. Relevant data: active and inactive staff,
+with and without assigned shifts.
+
+- **Password:** "Send reset link" emails the staff member. Another request is blocked for
+  60 seconds (not in the ticket).
+- **Notifications:** "Enabled" controls shift reminder emails.
+- **Deactivate:** Requires confirmation. Assigned shifts must be reassigned first.
+- **Remove:** Requires confirmation and permanently removes the account.
+
+## Known limitations
+
+- Managers cannot enable notifications for staff without an email address (SHOP-31).
+```
+
+## Expanded example
+
+This example uses an invented store-scheduling app. Its several areas justify more detail;
+do not use its length as the default for a simple screen.
 
 ```markdown
 Changes are available on dev as of `4f2c9e1` (merged 2026-03-12)

@@ -6,7 +6,7 @@ description: >
   what the ticket delivers, what is easy to miss, and what is not there yet, and never tells
   QA how to test. An independent pass reads the ticket without the code, so a gap report
   shows the developer what is missing before QA sees anything. Use when the user says "ready for QA", "write the QA comment",
-  "hand off <KEY> to QA", or invokes /qa-handoff <KEY>. Not for bug tickets, retest
+  "hand off KEY to QA", or invokes /qa-handoff KEY. Not for bug tickets, retest
   comments, or other Jira comments.
 ---
 
@@ -64,12 +64,13 @@ this skill's directory; the scripts need only Python 3.
    unmerged in the confirmed list. The line "Changes are available on dev" is then the
    user's claim.
 
-## 3. Check the size
+## 3. Assess the visible scope
 
-Sum additions and deletions from `gh pr view <n> --json files` for each confirmed PR.
-Exclude lockfiles, generated code, snapshots, and pure renames, as `pr-create` step 2
-defines them. Below 200 lines, warn that the skill is built for large feature tickets and
-ask whether to continue. This is a warning, not a stop.
+Size the comment by the screens, actions, role differences, and workflows QA can observe.
+Do not use diff line counts or PR counts to choose its length. A screen with four rows
+and actions remains a small feature even when its implementation spans several PRs.
+Simple features need no size warning or extra confirmation. Reassess after pass 2 and
+follow the length guidance in `references/qa-comment.md` when drafting.
 
 ## 4. Pass 1: requirements from the ticket
 
@@ -94,7 +95,8 @@ displayed states, limits, timing, and exports.
    persists or resets, locks such as one action at a time, error placement, exact export
    values, and differences from the design.
 4. **Mark built-but-not-required behavior:** each observable behavior with no pass-1
-   requirement. It is written as "(not in the ticket)" in the comment.
+   requirement. If it matters enough to include in the comment, mark it as
+   "(not in the ticket)".
 5. **Find shared code effects.** List the changed files outside the feature's own
    directory, such as shared components, hooks, utilities, and styles. For each one, find
    its other users with `rg -l` on its import name. Write down each visible change on
@@ -132,8 +134,13 @@ Wait for the user's answers, then apply them.
 2. Check the draft against the standard:
    - It contains no test instructions ("verify", "check that", "make sure", "try") and no
      test structure (case IDs, checkboxes, ✅ or ❌, `→` pairs, source tags, "Focus first").
-   - Every role difference, data-isolation rule, and limit from step 5 is stated.
-   - Every shared code effect from step 5.5 is stated as a fact.
+   - Its length matches the visible feature scope, following the reference.
+   - It states role differences, data-isolation rules, and limits that affect available
+     actions or outcomes.
+   - It includes material shared code effects as facts.
+   - It omits routine feedback, repeated ticket details, and incidental changes unless
+     they affect QA's understanding. Keep the full findings in the gap report.
+   - It preserves every gap the user assigned to `Known limitations`.
    - No limitation sits under the delivered features.
    - No line uses code words or "works", "correctly", or "as expected".
 3. Run `python3 scripts/md2adf.py convert draft.md > draft.adf.json`. Fix the draft if it
