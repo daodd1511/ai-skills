@@ -14,6 +14,7 @@ skills/workflow/spec-archive -> ~/.claude/skills/spec-archive
 skills/workflow/domain-modeling -> ~/.claude/skills/domain-modeling
 skills/workflow/grill-with-docs -> ~/.claude/skills/grill-with-docs
 skills/fresh-review -> ~/.claude/skills/fresh-review
+skills/learn -> ~/.claude/skills/learn
 skills/visualize -> ~/.claude/skills/visualize
 skills/bro -> ~/.claude/skills/bro
 skills/eli5 -> ~/.claude/skills/eli5
@@ -39,6 +40,7 @@ skills/workflow/spec-archive -> ~/.agents/skills/spec-archive
 skills/workflow/domain-modeling -> ~/.agents/skills/domain-modeling
 skills/workflow/grill-with-docs -> ~/.agents/skills/grill-with-docs
 skills/fresh-review -> ~/.agents/skills/fresh-review
+skills/learn -> ~/.agents/skills/learn
 skills/visualize -> ~/.agents/skills/visualize
 skills/bro -> ~/.agents/skills/bro
 skills/eli5 -> ~/.agents/skills/eli5

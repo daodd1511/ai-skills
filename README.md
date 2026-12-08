@@ -49,13 +49,14 @@ evals/      - skill eval harness (see evals/README.md). Local-only:
 |---|---|
 | grill-me | Interview/stress-test a plan until resolved (deliberately spec-agnostic) |
 | handoff | Compact a conversation into a handoff doc |
-| teach | Teach a concept within the current workspace |
+| teach | Multi-session tutor in a teaching workspace: mission, cited resources, a 0–5 skill map with spaced review dates (`SKILL-MAP.md`), Socratic questioning, strict levels, final assessment. Merges ideas from Jane Street's socratic-tutor (see `NOTICE.md`) |
 | terse-commit | Ultra-compressed commit message generator |
 | pr-create | Write a reviewer-focused PR title and description, then open or update a draft PR after one confirmation. `references/description.md` is the description standard that `spec-phase` follows |
 | angular-frontend-developer | Angular frontend scaffold |
 | react-frontend-developer | React 19 standards, plus references for React Hook Form, TanStack Query, MUI, React Router, and Luxon, read only when `package.json` lists the library |
 | vue-frontend-developer | Vue frontend scaffold |
-| fresh-review | Fresh-context read-only review of a risky change, on request |
+| fresh-review | Fresh-context read-only review of a risky change, on request. Each finding names its cause (`check`, `spec`, `brief`, `one-off`, `unknown`) so `learn` can fix the input that let it through |
+| learn | Turn faults that will repeat into rules or checks that later tasks inherit. Sources are user corrections and review findings. Ranks destinations: check, then skill, then context file, then memory. Proposes, then writes only what you approve. `spec-phase` lists its candidates after each phase |
 | visualize | Pick the right visual form for data/findings, render as self-contained HTML with a chosen layout and theme. Node-and-edge diagrams come from a JSON spec: `scripts/build.mjs` inlines the renderer and vendored dagre 3.1.1 (MIT); `scripts/check.mjs` screenshots the page and needs Node 22+ and Chrome |
 | bro | Restate the last message in plain language, no jargon (`/bro` only) |
 | eli5 | Explain a topic to a total beginner as a self-contained HTML page: big pictures, few words |

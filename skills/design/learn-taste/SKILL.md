@@ -10,6 +10,8 @@ Every correction a user makes is taste the agent didn't have. If it isn't writte
 
 It does ONE thing: write rules. It never changes component code, and it never adds a rule the user didn't express.
 
+For corrections outside visual design, such as code, process, specs, or review findings, use the `learn` skill.
+
 Paths that start with `../` are relative to this skill's real directory. The install path is a symlink, and tools resolve `..` before they follow it, so run `realpath <this skill's directory>` once and build every `../` path from its output. `DESIGN.md` follows `../DESIGN-TEMPLATE.md`; rules go under its `## Rules` subsections. A correction that matches a default in `../STANDARDS.md` is already covered there: record it only if the project needs a stricter or different value.
 
 ## Hard Rules
