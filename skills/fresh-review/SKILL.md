@@ -35,6 +35,7 @@ REPOSITORY: <repository and working directory>
 CHANGE SET: <base/head revisions or exact working-tree scope>
 ALLOWED FILES: <owned paths and explicit exclusions>
 INTERFACES AND CONSTRAINTS: <compatibility, safety, and settled decisions>
+GOVERNING INPUTS: <paths of the plan, ticket, context files, and skills that directed the implementation, or none>
 PRIMARY VERIFICATION: <exact commands and concrete results>
 REVIEW ATTEMPT: initial | re-review
 PRIOR FINDINGS: <required for re-review, otherwise none>
@@ -63,6 +64,14 @@ Inspect repository state before review. If unrelated changes prevent reliable at
 3. Inspect affected tests and callers where needed to evaluate behavior and compatibility.
 4. Check correctness, regressions, edge cases, security, data integrity, public-interface compatibility, scope discipline, test adequacy, failure handling, rollback risk, and operational impact.
 5. Report only evidence-backed, actionable findings. Ignore preferences, formatting, and speculative improvements unless they create material risk.
+6. Name each finding's cause: the standing input that should have prevented it. Use the first value that fits:
+   - `check`: a lint rule, test, type, or other mechanical check could detect the defect, and no gate caught it.
+   - `spec`: the plan, ticket, or checklist item was wrong or left the point open.
+   - `brief`: a context file, skill, or rulebook in `GOVERNING INPUTS` was wrong, silent, or too vague to follow.
+   - `one-off`: no standing input would have prevented it.
+   - `unknown`: the evidence you inspected cannot separate the causes above. Never guess.
+
+   Name the input and its gap, with `path:line` when one exists. The cause does not change the priority.
 
 Use these priorities:
 
@@ -82,6 +91,7 @@ FINDINGS
   Evidence: <what the code or diff demonstrates>
   Impact: <why it matters>
   Required correction: <minimal outcome needed>
+  Cause: <check | spec | brief | one-off | unknown> — <the input and its gap>
 
 RESIDUAL RISK
 - <important remaining uncertainty or none>
