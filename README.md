@@ -21,8 +21,10 @@ skills/     - authored skills, shared across agents: symlinked into both
               (SETUP.md, RULEBOOK-TEMPLATE.md). Install paths are
               flat regardless of nesting (~/.claude/skills/spec-plan,
               not .../workflow/spec-plan); skills reach the shared
-              files as ../<file>, which resolves through the symlink
-              back into this folder. Start at SETUP.md when adopting
+              files as ../<file> from their realpath (the Read tool
+              and Node resolve `..` before following the symlink, so
+              the install path alone does not work). Start at
+              SETUP.md when adopting
               the workflow in a repo.
   design/   - the design skills, same layout as workflow/: shared
               MODES.md, STANDARDS.md, DESIGN-TEMPLATE.md and

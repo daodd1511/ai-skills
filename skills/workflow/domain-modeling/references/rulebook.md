@@ -3,7 +3,7 @@
   docs/DOMAIN-RULEBOOK.md. It lives in its own file, NOT in the project's context file: the
   domain-modeling and grill-with-docs skills read it on demand when they run, so sessions
   doing ordinary work don't carry it. The context file (CLAUDE.md / AGENTS.md — see
-  ../../SETUP.md) gets the short stub in `context-file-stub.md` instead.
+  SETUP.md in the skills repo's workflow/ folder) gets the short stub in `context-file-stub.md` instead.
 
   Fill the placeholder, then DELETE this comment block before writing the file:
     <SPECS_DIR>   specs root the spec-plan/spec-phase skills use (e.g. `docs/specs`).

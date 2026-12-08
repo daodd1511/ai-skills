@@ -1,6 +1,6 @@
 <!--
   TEMPLATE — the ONLY domain-model content that belongs in a project's context file
-  (CLAUDE.md, AGENTS.md, or whichever the project's agents load; see ../../SETUP.md for
+  (CLAUDE.md, AGENTS.md, or whichever the project's agents load; see SETUP.md in the skills repo's workflow/ folder for
   picking one when there are several). The full rulebook lives at docs/DOMAIN-RULEBOOK.md
   (see `rulebook.md` in this directory) and is read on demand by the domain-modeling and
   grill-with-docs skills; the context file is loaded every session, so it carries only what

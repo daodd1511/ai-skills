@@ -12,6 +12,10 @@ this skill implements it, never restates it. Read it at Step 0; it is not in con
 default. The project's context file (`CLAUDE.md` / `AGENTS.md`) carries only the pointer
 section mapping the specs root (`../SETUP.md`); the rules themselves never go there.
 
+`../` paths in this skill are relative to its real directory. The install path is a symlink,
+and the Read tool and Node resolve `..` as text before they follow it, so run
+`realpath <this skill's directory>` once and build every `../` path from its output.
+
 ## Step 0 — Load state
 
 1. **Read the rulebook**: `specs/RULEBOOK.md` (or the project's `<SPECS_DIR>`). Its state

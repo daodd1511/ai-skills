@@ -75,9 +75,12 @@ Two shared files sit beside the skills, describing the workflow rather than any 
 `<SPECS_DIR>/RULEBOOK.md` — `spec-plan` fills its placeholders at first run, `spec-phase`
 reads its `<!-- rulebook vN -->` marker to spot a project on a stale copy.
 
-Skills reach both as `../<file>`, which resolves through the symlink into this folder from
-`~/.claude/skills/<name>` as well as in the repo: `..` follows a symlink's target, not the
-link's parent.
+Skills reach both as `../<file>` from their real directory. The install path
+(`~/.claude/skills/<name>`) is a symlink, and the Read tool and Node resolve `..` as text
+before they follow it: `~/.claude/skills/spec-plan/../RULEBOOK-TEMPLATE.md` becomes
+`~/.claude/skills/RULEBOOK-TEMPLATE.md`, which does not exist. Only the shell resolves the
+symlink first. So each skill runs `realpath` on its own directory and builds `../` paths
+from the result.
 
 **Installing some other way?** Copying one skill folder alone, or vendoring into a project's
 `.claude/skills/`, leaves those `../` paths dangling. Nothing degrades silently — `spec-plan`

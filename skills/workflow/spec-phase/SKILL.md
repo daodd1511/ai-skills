@@ -25,8 +25,9 @@ only the workflow's pointer section (the specs-root mapping), never the rules th
    is `spec-plan`'s Step 0, so run `/spec-plan` first.
 
    Version check: if the rulebook's `<!-- rulebook vN -->` marker is below the template's
-   (`../RULEBOOK-TEMPLATE.md`), mention it once and carry on — upgrading mid-spec changes the
-   rules under an in-flight phase, so it belongs to `spec-plan` at the next one's start. If
+   (`../RULEBOOK-TEMPLATE.md`, from `realpath` of this skill's directory: the Read tool
+   resolves `..` before it follows the install symlink), mention it once and carry on —
+   upgrading mid-spec changes the rules under an in-flight phase, so it belongs to `spec-plan` at the next one's start. If
    the template isn't there at all (skills installed flat, not as a `workflow/` directory),
    skip the check and say so in one line; don't send the user hunting. The project's own
    rulebook is what this phase runs on, and it is present — a missing template is never
