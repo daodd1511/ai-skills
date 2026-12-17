@@ -62,6 +62,7 @@ evals/      - skill eval harness (see evals/README.md). Local-only:
 | eli5 | Explain a topic to a total beginner as a self-contained HTML page: big pictures, few words |
 | qa-handoff | Write and post the "ready for QA" Jira comment for a merged feature ticket. The comment describes what changed and what the ticket delivers, never how to test. A fresh-context pass lists requirements from the ticket alone, so a gap report shows what the code missed before QA sees the comment. `scripts/md2adf.py` converts the draft to Atlassian Document Format; needs `acli` and `gh` |
 | map-story-collage | Turn a voiceover into a 1920x1080 collage-style map story video, drawn fully in code on one engraved paper map. `scripts/` holds a complete example to copy and adapt. Needs Python 3, numpy, OpenCV, Pillow, and FFmpeg; fetches Google Fonts and Natural Earth data at setup |
+| modern-go | Modern Go idioms for the project's Go version, newest first, with before/after examples. Vendors the rule data from JetBrains' go-modern-guidelines (Apache-2.0, see `NOTICE.md`); `scripts/modern_go.py` reads the version from `go.mod` or `go.work` and works offline. Needs Python 3 |
 
 `skills/workflow/` — the spec-driven workflow, five skills that run as one
 pipeline. Setup and the context-file section each project must add

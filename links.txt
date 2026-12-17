@@ -27,6 +27,7 @@ skills/design/break-ui -> ~/.claude/skills/break-ui
 skills/design/fix-layout-shift -> ~/.claude/skills/fix-layout-shift
 skills/design/learn-taste -> ~/.claude/skills/learn-taste
 skills/map-story-collage -> ~/.claude/skills/map-story-collage
+skills/modern-go -> ~/.claude/skills/modern-go
 skills/grill-me -> ~/.agents/skills/grill-me
 skills/handoff -> ~/.agents/skills/handoff
 skills/teach -> ~/.agents/skills/teach
@@ -54,6 +55,7 @@ skills/design/break-ui -> ~/.agents/skills/break-ui
 skills/design/fix-layout-shift -> ~/.agents/skills/fix-layout-shift
 skills/design/learn-taste -> ~/.agents/skills/learn-taste
 skills/map-story-collage -> ~/.agents/skills/map-story-collage
+skills/modern-go -> ~/.agents/skills/modern-go
 claude/agents/code-locator.md -> ~/.claude/agents/code-locator.md
 claude/plugins/codex -> ~/.claude/skills/codex
 claude/CLAUDE.md -> ~/.claude/CLAUDE.md
