@@ -28,6 +28,11 @@
 * Assume senior engineer audience; skip explaining basics (language syntax, common patterns).
 * Lead with the answer/decision, then reasoning — not the other way around.
 * Flag tradeoffs (perf, security, maintainability) proactively even when not asked.
+* When you give me text to paste elsewhere (PR comment, Slack message, Jira comment,
+  commit body), write it as raw Markdown to a `.md` file in the session scratchpad
+  (or `/tmp` if there is none) and link its absolute path. Do not render it as
+  Markdown in chat: the UI turns file names into links to local paths, and those
+  links come along when I copy.
 
 ## Writing rules
 These govern prose: docs, PR text, and chat replies. Commit messages follow
