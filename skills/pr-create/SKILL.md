@@ -74,7 +74,6 @@ motive from the code. A false premise misdirects the whole review.
 - The mechanical parts that are safe to skim: renames, moves, formatting, generated code.
 - Behavior changes for callers outside the feature, especially in shared code.
 - Breaking changes, migrations, configuration or environment changes, and deploy order.
-- Whether the diff changes UI: components, templates, or styles.
 
 ## 4. Write the description
 
@@ -106,8 +105,7 @@ case-insensitive. A template wins over the default sections.
    - **Stack branch:** create or push the PRs through `gh-stack` and the rulebook. Then
      set the title and body on this branch's PR only, with `gh pr edit --body-file`.
 6. Open the PR as ready, not draft, only when the user asked for that.
-7. Report the PR URL. If the body has screenshot placeholders, tell the user how many
-   images to add before marking the PR ready. `gh` cannot attach images.
+7. Report the PR URL.
 
 ## Never
 

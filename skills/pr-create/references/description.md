@@ -28,8 +28,6 @@ Add these only in the conditions shown:
 - **Stack line** (stacked PRs): the first line of the body, before **Why**. Give the
   position, the base, and what the reviewer should not expect yet. Example: "Stack 1 of 6,
   based on `develop`. No page renders this table until #57."
-- **Screenshots** (the diff changes UI): a before/after table with one HTML-comment
-  placeholder per cell. Each placeholder names the view to capture.
 - **Verification** (only when the user asks for it): what was run or checked by hand that
   CI does not show. Real evidence only, such as "Ran the migration against a production
   snapshot; 3 rows needed a backfill."
