@@ -52,6 +52,7 @@ evals/      - skill eval harness (see evals/README.md). Local-only:
 | teach | Multi-session tutor in a teaching workspace: mission, cited resources, a 0–5 skill map with spaced review dates (`SKILL-MAP.md`), Socratic questioning, strict levels, final assessment. Merges ideas from Jane Street's socratic-tutor (see `NOTICE.md`) |
 | terse-commit | Ultra-compressed commit message generator |
 | pr-create | Write a reviewer-focused PR title and description, then open or update a draft PR after one confirmation. `references/description.md` is the description standard that `spec-phase` follows |
+| pr-comment | Word PR review comments and approvals as a teammate would: one or two casual sentences, a soft-question opener, a short reason, empty approval bodies. Wording only; pair it with a review skill such as `code-review` |
 | angular-frontend-developer | Angular frontend scaffold |
 | react-frontend-developer | React 19 standards, plus references for React Hook Form, TanStack Query, MUI, React Router, and Luxon, read only when `package.json` lists the library |
 | vue-frontend-developer | Vue frontend scaffold |
